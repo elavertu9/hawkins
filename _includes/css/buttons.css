@@ -40,7 +40,7 @@
   .cook-start:has(.button--quiet:not([hidden])) .button--cook { box-shadow: none; }
   .cook-start .button--quiet { order: -1; flex: none; padding-inline: 1rem; }
   body:has(.button--cook:not([hidden])) { padding-bottom: 5rem; }
-  body:has(> .timers:not([hidden])) .cook-start { position: static; padding: 0; background: none; border: 0; box-shadow: none; }
+  body:has(> .timers:not([hidden])) .cook-start { position: static; z-index: auto; padding: 0; background: none; border: 0; box-shadow: none; }
   body:has(> .timers:not([hidden])) .cook-start .button--cook { flex: none; }
 }
 .button--plan[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
