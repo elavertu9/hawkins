@@ -7,8 +7,8 @@ summary: >-
 category: Dinner
 tags: [Low Calorie]
 added: 2026-11-06
-# image: /assets/images/recipes/chicken-cheesesteak-skillet.jpg
-# image_alt: Skillet of chicken strips and bell peppers under melted mozzarella
+image: /assets/images/recipes/chicken-cheesesteak-skillet.jpg
+image_alt: Skillet of chicken strips and bell peppers under melted mozzarella
 time:
   prep: 10
   cook: 20
