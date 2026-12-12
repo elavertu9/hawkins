@@ -3,7 +3,7 @@
 // light theme.
 import { open } from "./lib.mjs";
 
-const { send, ev, go, sleep, check, shot, errors, finish } = await open();
+const { send, ev, go, sleep, until, check, shot, errors, finish } = await open();
 const q = (s) => ev(s);
 const amounts = "[...document.querySelectorAll('.ingredients .qty')].slice(0, 3).map(e => e.textContent).join(' | ')";
 const tap = async (selector) => {
@@ -124,5 +124,22 @@ await q("document.querySelector('[data-theme-pick=\"\"]').click()");
 check(`Auto follows the device again: ${await q(bodyBg)}, saved: ${await q("localStorage.getItem('hawkins:theme')")}`, (await q(bodyBg)) === paper && (await q("localStorage.getItem('hawkins:theme')")) === null);
 await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
 await q("localStorage.clear()");
+// Share: a button on recipes and cocktails that sends the plain page link. Classified recipes don't get one.
+const shareBtn = "document.querySelector('[data-share]')";
+const shown = `!!${shareBtn} && !${shareBtn}.hidden && ${shareBtn}.getBoundingClientRect().width > 0`;
+await go("/recipes/banana-bread/");
+check("recipe has a Share button", await q(shown));
+await q(`navigator.clipboard.writeText = async (t) => { window.copied = t; }; Object.defineProperty(navigator, 'share', { value: undefined, configurable: true })`);
+await q(`${shareBtn}.click()`);
+await until("document.querySelector('[data-share-label]').textContent === 'Link copied'");
+check(`Share copies the link: ${await q("window.copied")}`, (await q("window.copied")) === (await q("location.origin + '/recipes/banana-bread/'")));
+await go("/recipes/banana-bread/?method=x#step-2");
+await q(`navigator.clipboard.writeText = async (t) => { window.copied = t; }`);
+await q(`${shareBtn}.click()`); await sleep(300);
+check(`link drops the query and hash: ${await q("window.copied")}`, (await q("window.copied")) === (await q("location.origin + '/recipes/banana-bread/'")));
+await go("/cocktails/demogorgon/");
+check("cocktail has a Share button", await q(shown));
+await go("/recipes/lobster-bisque/");
+check("classified recipe has no Share button", !(await q(shown)));
 check(`JS errors: ${errors.length} ${errors.join(" | ")}`, errors.length === 0);
 finish();

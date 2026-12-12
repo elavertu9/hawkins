@@ -4,7 +4,9 @@
 .button--primary { color: #fff; background: var(--red); border-color: var(--red); }
 .button--primary:hover { background: var(--red-bright); border-color: var(--red-bright); }
 .button--plan,
-.button--fave { padding: 0.6rem 1.2rem; font-size: 0.875rem; }
+.button--fave,
+.button--share { padding: 0.6rem 1.2rem; font-size: 0.875rem; }
+.share-icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fave-icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .button--fave[aria-pressed="true"] { color: var(--red-bright); border-color: var(--red-bright); }
 .button--fave[aria-pressed="true"] .fave-icon { fill: currentColor; }

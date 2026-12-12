@@ -10,33 +10,35 @@ added: 2026-11-06
 image: /assets/images/recipes/chicken-cheesesteak-skillet.jpg
 image_alt: Skillet of chicken strips and bell peppers under melted mozzarella
 time:
-  prep: 10
+  prep: 20
   cook: 20
-servings: 1
+servings: 4
 calories: 418
 source:
   name: College Nutritionist
 
 ingredients:
   - items:
-      - qty: "6 ounces"
+      - qty: "1½ pounds"
         item: boneless, skinless chicken thighs
         shop: boneless skinless chicken thighs
-      - qty: "¼"
+      - qty: "1"
         item: red bell pepper
-      - qty: "¼"
+      - qty: "1"
         item: green bell pepper
-      - qty: "¼ cup"
+      - qty: "1 cup"
         item: small mushrooms, sliced
         shop: mushrooms
-      - qty: "¼"
+      - qty: "1"
         item: yellow onion
-      - qty: "2 teaspoons"
+      - qty: "2 tablespoons plus 2 teaspoons"
         item: avocado oil
+      - qty: "1 tablespoon"
+        item: minced garlic
       - qty: ""
-        item: a dash each of red pepper flakes and garlic salt
+        item: a few dashes each of red pepper flakes and garlic salt
         shop: [red pepper flakes, garlic salt]
-      - qty: "⅓ cup"
+      - qty: "1⅓ cups"
         item: shredded mozzarella cheese
 
 steps:
@@ -51,7 +53,7 @@ steps:
       through and the vegetables are soft, about **15 minutes**.
   - title: Season and melt the cheese
     text: |-
-      - Stir in the red pepper flakes and garlic salt.
+      - Stir in the minced garlic, red pepper flakes, and garlic salt.
       - Sprinkle the mozzarella over the top.
       - Let it sit until the cheese melts, about **5 minutes**.
 
