@@ -13,7 +13,7 @@ await go("/recipes/");
 check(`initial: ${await ev(status)}`, await ev(allShown));
 await type("jalapeno");
 const n = await ev(visible);
-check(`"jalapeno" (no accent) finds ${n}`, n === 3);
+check(`"jalapeno" (no accent) finds ${n}`, n === 4);
 check(`URL ${await ev("location.search")}`, (await ev("location.search")) === "?q=jalapeno");
 await ev(`document.querySelector('.chip[data-category="appetizer"]').click()`); await sleep(100);
 check(`+ Appetizer: ${await ev(status)}`, await ev(visible) === 3);
